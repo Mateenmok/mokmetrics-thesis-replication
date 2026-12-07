@@ -1,0 +1,11 @@
+target,specification,n,estimate,low,high
+eligible batting log loss,one_150,182537,1.48144188685,,
+eligible batting log loss,recent_150,182537,1.47970672782,,
+eligible batting log loss,equal_150,182537,1.47962816959,,
+situational minus fixed batting log loss,complete first eight innings,164804,-0.001352447188295,-0.00162946243898,-0.001086678955016
+expected clean steal attempts,individual_attempt,53178,3464.018115172,,
+observed clean steal attempts,physical actions,53178,3066.0,,
+attempt log loss change,individual_attempt minus speed,53178,-0.005255881164111,-0.006575296020573,-0.003936466307649
+success log loss change,individual_full minus individual_speed_success,3066,-0.001007291148256,-0.004308999155764,0.002294416859252
+historical clean steal attempts,Elly De La Cruz,396,99.0,,
+historical clean steal attempts,Shea Langeliers,259,11.0,,

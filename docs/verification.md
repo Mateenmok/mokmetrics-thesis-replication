@@ -1,0 +1,30 @@
+# Verification record
+
+**Edition checked:** December 7, 2026. This record covers the seven numbered chapters of *Batting Order and Expected Runs* and its appendices. The archived reference is the paper and its research outputs as of that date. Expected runs refer to nine complete offensive innings unless a particular validation uses eight.
+
+## Installation and exhibits
+
+A clean checkout and newly created virtual environment were used for the offline reproduction. The environment used CPython 3.12.16, macOS 14.8.9 (arm64) and Apple clang 16.0.0. All pinned Python wheels resolved from PyPI, installed in isolation and passed `pip check`. The runtime compiled its own numerical kernels. The lightweight command requires no accounts, provider downloads or development files. It produced seven vector figures and seven CSV tables. Six figures were drawn from the accompanying data. Figure 3.1 was copied from the paper. A separate full-source run regenerated that figure using all 90 original team-season points and reproduced the Washington–Texas table. The numerical checks use full precision or the precision stated in the paper. PDF byte identity across plotting environments is outside their scope.
+
+## Rebuilt and independently checked
+
+| Quantity | What was run and compared |
+|---|---|
+| Source and play histories | Verified all 7,398 original source fingerprints. Reprocessed 7,288 official regular-season games into 549,224 PA records, 568,257 event records and 166,607 opportunity records. Compared the ledgers against their research counterparts, including 47,002 conversions. Independently recounted the 1,324 player-season batting count records and 1,145 speed-group assignments used to build the model. |
+| Historical exhibits | Compared all 25 rows underlying the two Chapter 2 figures, including their uncertainty limits, and all 90 rows of Chapter 3's team table against the paper's figure inputs. Checked the denominators, RE24 results, RISP comparison, scoring benchmarks and rounded examples. |
+| Fitting and numerical correctness | Rebuilt the 2025 transition laws, baserunning inputs, season counts and regularized situational alternative. Compared fits to the supplied tables and the tilt array. Independent state enumeration reproduced the neutral scoring reference (4.428916143494) and all nine Dodgers starting rotations over eight and nine innings. Verified continued batting order when a standalone action ends an inning. The Stage 1 simulation repeated 1,440,000 games. Its largest deviation across the 72 published comparisons was 2.562765 simulation standard errors. |
+| Initial model illustration | Rebuilt Ohtani's eight one-season projected rates, the example double branch, the two Dodgers orders, batting exposure and the scoring components. The Freeman-led arrangement gained 0.391479 expected runs per 162. |
+| Forecast and situational validation | Recomputed the forecast arms for all 4,856 eight-inning team sides and the fixed-nine benchmark for the 180 lineup dates. Checked 50,871 tagged runners under four laws, 2,340 first-base runners on doubles, and the historical same-nine comparison. The runner-conversion check conditions on an observed reach. Its inputs and target differ from a pregame score forecast. Rebuilt the batting and stealing comparisons with their uncertainty estimates from held-out events. |
+| Positional and teammate experiments | Recomputed 117 slot trials, 240 event-by-state comparisons and all 36 equal-OBP placement swaps. Reran all 6,480 real-lineup swaps across three specifications and checked the 3,236 eligible pair-by-profile comparisons. Replayed Kansas City's selected 1,000-draw swap interval. |
+| Fixed-input order census | Verified that the rotation map visits 362,880 distinct named orders. Scanned all 65,318,400 saved scores across 180 dates and matched the documented order, mean, minimum, maximum, standard deviation and count within one run of the best. Regenerated complete ledgers for the Kansas City, Houston and Colorado home openers and Minnesota's 45th home game. Rechecked constrained placements for the three opening case studies. |
+| Projection uncertainty | Recalculated the aggregate decision statistics and placement summaries for all 15,360 archived evaluation draws, including the exact-audit substitutions. For the Kansas City opener, reran the 32-draw discovery and 192-draw training selections and the first evaluation-phase draw (draw 0), including its exhaustive census. The archive uses draw 4 for the separate reserved search-accuracy check. |
+
+The entire 180-roster enumeration and 30-club posterior candidate search were not repeated end to end during this replication check. The [experiment guide](lineups.md) supplies both workflows and identifies which draw maxima came from exhaustive evaluation. Only two raw Retrosheet archives were reacquired from the network. The remaining raw reconstruction used hash-verified, locally preserved provider responses. Later revisions to a feed can prevent exact reconstruction from its live URL. Other operating systems and compiler combinations were not tested.
+
+## How to check an independent run
+
+1. Run `python reproduce.py` in a fresh checkout. A failed data fingerprint, scientific assertion or published-value check terminates the run with a nonzero status.
+2. For a source rebuild, follow the [data guide](data.md), then run the fit and validation commands in the [model guide](model.md). The archived-input and raw-rebuilt paths use the same scoring code.
+3. To verify the complete order ledgers, run `python -m tests.check_order_ledgers results/lineups/full` after the full census. To check one ledger, pass its numeric ID with `--game`. The [lineup guide](lineups.md) gives the commands for the independent posterior replay and aggregate comparisons.
+
+These checks establish agreement with the reported calculations. Evidence about which hypothetical order would actually score more is a separate question. In the observational same-nine validation, the predicted direction agreed with 46 of the 103 non-tied observed comparisons.

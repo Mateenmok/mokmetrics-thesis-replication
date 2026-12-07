@@ -1,0 +1,39 @@
+[
+  {
+    "correction_id": "retrosheet-2025-776950-55",
+    "game_pk": 776950,
+    "at_bat_index": 55,
+    "raw_bases_before": 3,
+    "corrected_bases_before": 6,
+    "raw_bases_terminal_pre": 3,
+    "corrected_bases_terminal_pre": 6,
+    "base_relocation": {
+      "1": 2,
+      "2": 3
+    }
+  },
+  {
+    "correction_id": "retrosheet-2025-777275-46",
+    "game_pk": 777275,
+    "at_bat_index": 46,
+    "raw_bases_before": 3,
+    "corrected_bases_before": 5,
+    "raw_bases_terminal_pre": 3,
+    "corrected_bases_terminal_pre": 5,
+    "base_relocation": {
+      "2": 3
+    }
+  },
+  {
+    "correction_id": "retrosheet-2025-778027-30",
+    "game_pk": 778027,
+    "at_bat_index": 30,
+    "raw_bases_before": 1,
+    "corrected_bases_before": 2,
+    "raw_bases_terminal_pre": 1,
+    "corrected_bases_terminal_pre": 2,
+    "base_relocation": {
+      "1": 2
+    }
+  }
+]
